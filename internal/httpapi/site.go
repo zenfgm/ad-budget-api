@@ -9,11 +9,12 @@ import (
 //go:embed web/*
 var assets embed.FS
 
-// Site serves the dashboard and the API reference without a network dependency.
+// Site serves the dashboard, the demo and the API reference without a network dependency.
 func Site(api http.Handler) http.Handler {
 	mux := http.NewServeMux()
 	files := map[string]string{
 		"/{$}": "index.html", "/app.js": "app.js", "/style.css": "style.css",
+		"/demo": "demo.html", "/demo.js": "demo.js", "/demo.css": "demo.css",
 		"/docs": "docs.html", "/docs.js": "docs.js", "/docs.css": "docs.css",
 		"/openapi.json": "openapi.json",
 	}

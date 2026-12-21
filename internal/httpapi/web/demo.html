@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Демонстрация · Ad Budget API</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/demo.css">
+  <script src="/demo.js" defer></script>
+</head>
+<body>
+<header><div class="wrap">
+  <strong>Ad Budget <span>API</span></strong>
+  <nav><a href="/">Кампании</a><a href="/demo" aria-current="page">Демонстрация</a><a href="/docs">Документация API</a></nav>
+</div></header>
+<main class="wrap">
+  <div class="row headline">
+    <div><p class="label" id="label">Бюджет кампании</p><h1>Зимняя распродажа</h1></div>
+    <div class="balance" aria-live="polite"><p id="totals"></p><strong id="balance"></strong></div>
+  </div>
+  <div class="columns">
+    <section>
+      <h2>Сценарий проверки</h2>
+      <ol id="steps"></ol>
+      <button id="repeat" class="primary" hidden>Повторить демонстрацию</button>
+    </section>
+    <section aria-label="Обмен с сервером">
+      <h2>Обмен с сервером</h2>
+      <div class="request"><strong id="method"></strong><code id="path"></code></div>
+      <pre id="payload"></pre>
+      <div class="row"><h3 class="label">Ответ</h3><strong id="status" role="status"></strong></div>
+      <pre id="reply"></pre>
+      <p id="hint" aria-live="polite"></p>
+    </section>
+  </div>
+  <p class="note">Демо отправляет запросы в локальную базу. Пройдите все шаги, чтобы удалить тестовую кампанию.</p>
+</main>
+</body>
+</html>

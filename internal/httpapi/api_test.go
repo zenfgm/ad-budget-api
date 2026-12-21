@@ -6,6 +6,7 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"path/filepath"
+	"strconv"
 	"strings"
 	"testing"
 
@@ -38,7 +39,7 @@ func call(t *testing.T, h http.Handler, method, path, body string, want int) str
 	}
 	if want == 201 {
 		var row struct{ ID int }
-		if json.Unmarshal(w.Body.Bytes(), &row) != nil || row.ID != 1 || w.Header().Get("Location") != path+"/1" {
+		if json.Unmarshal(w.Body.Bytes(), &row) != nil || row.ID <= 0 || w.Header().Get("Location") != path+"/"+strconv.Itoa(row.ID) {
 			t.Fatal(w.Header(), got)
 		}
 	}

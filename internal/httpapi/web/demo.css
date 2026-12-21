@@ -1,0 +1,41 @@
+main { padding: 26px 0; }
+nav [aria-current] { background: #e4f4ee; border-radius: 8px; padding: 8px 12px; }
+.label { text-transform: uppercase; font-size: 12px; font-weight: 700; color: #526b66; letter-spacing: 1.25px; margin: 0; }
+.headline { margin-bottom: 18px; flex-wrap: wrap; }
+.balance { text-align: right; }
+.balance strong { font-size: 22px; color: #006c63; }
+.columns { display: grid; grid-template-columns: minmax(390px, 0.8fr) 1fr; gap: 20px; }
+section { padding: 22px; }
+ol { margin: 14px 0 0; padding: 0; list-style: none; }
+li + li { margin-top: 4px; }
+li button { width: 100%; text-align: left; display: flex; align-items: center; gap: 14px; padding: 8px 11px; font-size: 15px; color: white; background: #006c63; }
+li button:hover { background: #00534c; }
+li button:disabled { cursor: default; background: transparent; opacity: 1; font-weight: 400; color: #596f69; }
+li button.done { color: #006c63; }
+li .number { font-size: 12px; font-variant-numeric: tabular-nums; }
+li small { margin-left: auto; font-weight: 700; }
+button#repeat { margin: 14px 0 0; padding: 8px; }
+.request { display: flex; gap: 12px; margin-top: 13px; align-items: baseline; }
+#method, #status { color: #006c63; }
+#status.warning, #hint.warning { color: #a03615; }
+pre, code { font: 14px/1.5 Consolas, "Liberation Mono", monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+pre { background: #f3f7f6; padding: 14px; border-radius: 9px; margin: 10px 0 15px; }
+#reply { background: #133530; color: #eaf7f3; min-height: 140px; }
+#hint, .note { font-size: 14px; }
+.note { margin-top: 16px; }
+@media(max-width: 850px) {
+  .columns { grid-template-columns: 1fr; }
+  .balance { text-align: left; }
+  .headline { align-items: start; flex-direction: column; }
+  section { padding: 16px; }
+  li button { font-size: 14px; gap: 8px; }
+  main { padding: 18px 0; }
+}
+@media(max-height: 790px) and (min-width: 851px) {
+  header .wrap { min-height: 56px; }
+  main { padding: 16px 0; }
+  h1 { font-size: 30px; }
+  section { padding: 18px; }
+  li button { padding-block: 7px; }
+  .note { margin-top: 10px; }
+}
