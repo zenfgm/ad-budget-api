@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Документация · Ad Budget API</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/docs.css">
+  <script src="/docs.js" defer></script>
+</head>
+<body>
+<header><div class="wrap">
+  <strong>Ad Budget <span>API</span></strong>
+  <nav><a href="/">Кампании</a><a href="/openapi.json" target="_blank" rel="noopener">OpenAPI JSON</a></nav>
+</div></header>
+<main class="wrap">
+  <h1>Документация API</h1>
+  <p id="info">Загрузка спецификации…</p>
+  <div class="explorer" id="explorer" hidden>
+    <aside id="operations" aria-label="Операции API"></aside>
+    <section id="operation">
+      <h2 id="summaryTitle"></h2>
+      <div class="endpoint"><strong id="method"></strong><code id="url"></code></div>
+      <p id="description"></p>
+      <form id="request">
+        <div id="params"></div>
+        <div id="payload" hidden>
+          <div class="row">
+            <label for="body">Тело запроса в JSON</label>
+            <button type="button" id="sample">Вставить пример</button>
+          </div>
+          <textarea rows="5" id="body" spellcheck="false"></textarea>
+        </div>
+        <p id="warning"></p>
+        <button class="primary" id="send">Отправить запрос</button>
+      </form>
+      <div id="response" hidden aria-live="polite">
+        <div class="row"><h3>Ответ сервера</h3><strong id="status"></strong></div>
+        <pre id="result"></pre>
+      </div>
+      <details id="codes"><summary>Коды ответов</summary><dl id="codeList"></dl></details>
+    </section>
+  </div>
+</main>
+</body>
+</html>

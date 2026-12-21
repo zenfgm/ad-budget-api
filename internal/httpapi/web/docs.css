@@ -1,0 +1,41 @@
+main.wrap { padding-top: 28px; }
+.explorer { display: grid; grid-template-columns: 305px 1fr; gap: 26px; margin-top: 26px; align-items:start; }
+aside h2 { font-size: 16px; margin: 18px 0 7px 10px; }
+aside h2:first-child { margin-top: 0; }
+aside button { width: 100%; background: transparent; display: flex; align-items: center; padding: 11px 10px; gap: 10px; text-align: left; color: #233f3b; font-weight: 500; }
+aside button[aria-pressed="true"] { background: #d9eee8; font-weight: 650; }
+aside button:hover { background: #e4f2ee; }
+aside b, #method { font-size: 13px; min-width: 56px; letter-spacing: .25px; color: #00685e; }
+[data-method="DELETE"] b, #method[data-method="DELETE"], #status.error { color: #ac321d; }
+[data-method="PUT"] b, #method[data-method="PUT"] { color: #825400; }
+[data-method="POST"] b, #method[data-method="POST"] { color: #235aa5; }
+.endpoint { display: flex; align-items:center; padding:14px 0 10px; }
+#url { overflow-wrap:anywhere; }
+#params { display: flex; flex-wrap: wrap; gap: 10px; }
+#params label { flex:1 1 150px; }
+#params input { margin-top:5px; font-weight:400; font-size:16px; }
+#payload .row { margin: 16px 0 6px; }
+#payload label { margin:0; }
+#sample { font-size: 13px; padding: 5px 9px; }
+textarea, pre, code { font: 15px/1.48 Consolas, "Liberation Mono", monospace; }
+textarea, pre { width: 100%; padding: 14px; border-radius: 8px; }
+textarea { display: block; resize: vertical; background: #f7faf9; border:1px solid #b4c8c2; color:#163833; }
+#warning:not(:empty) { font-size:14px; color:#854411; margin-top:14px; }
+button.primary { margin:18px 0 0; }
+#response { margin-top:18px; }
+h3 { margin:0; font-size:16px; }
+#status { color:#006c63; }
+pre { margin:10px 0 0; max-height:300px; overflow:auto; background:#133530; color:#edf9f4; white-space:pre-wrap; overflow-wrap:anywhere; }
+details { margin-top:18px; padding-top:14px; border-top:1px solid #d8e5df; }
+summary { cursor:pointer; font-weight:600; }
+dl { display:grid; grid-template-columns:45px 1fr; gap:7px; margin-bottom:0; font-size:14px; }
+dt { font-weight:650; }
+dd { margin:0; color:#455e59; }
+@media (max-width:800px) {
+  .explorer { display:flex; flex-direction:column; gap:16px; }
+  aside { width:100%; display:flex; gap:6px; overflow-x:auto; padding:0 0 8px; }
+  aside h2 { display:none; }
+  aside button { width:auto; background:white; border:1px solid #d8e5df; flex-shrink:0; flex-direction:column; gap:2px; padding:8px 12px; }
+  aside b { min-width:0; }
+  #operation { width:100%; }
+}
