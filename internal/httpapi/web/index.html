@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Кампании · Ad Budget API</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+<header><div class="wrap"><strong>Ad Budget <span>API</span></strong>
+  <a href="/api/campaigns" target="_blank" rel="noopener">Открыть JSON</a>
+</div></header>
+<main class="wrap">
+  <h1>Рекламные кампании</h1>
+  <p>Установите лимит на весь срок каждой кампании.</p>
+  <div class="layout">
+    <section>
+      <h2 id="heading">Новая кампания</h2>
+      <form id="form">
+        <label for="title">Название</label>
+        <input id="title" placeholder="Зимняя распродажа" required maxlength="80">
+        <label for="limit">Бюджет в тенге</label>
+        <input id="limit" placeholder="100000" type="number" min="1" step="1" max="1000000000000" required>
+        <button id="save" class="primary" type="submit">Создать кампанию</button>
+        <button id="cancel" hidden type="button">Отменить</button>
+      </form>
+      <p id="message" role="status"></p>
+    </section>
+    <section>
+      <div class="row"><h2>Все кампании</h2><button id="refresh">Обновить</button></div>
+      <div id="items" aria-live="polite"></div>
+    </section>
+  </div>
+</main>
+</body>
+</html>

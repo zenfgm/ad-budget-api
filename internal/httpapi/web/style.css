@@ -1,0 +1,43 @@
+:root { font: 16px/1.5 "Segoe UI", Arial, sans-serif; color: #133530; background: #f4f7f6; }
+* { box-sizing: border-box; }
+body, h1, h2, p { margin: 0; }
+.wrap { width: min(1080px, 92%); margin: auto; }
+header { background: white; border-bottom: 1px solid #d8e5df; }
+header .wrap, .row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+header .wrap { min-height: 72px; }
+header strong { font-size: 22px; letter-spacing: -.5px; }
+header span, a, button, #message { color: #006c63; }
+a { text-decoration: none; font-weight: 600; font-size: 15px; }
+a:hover { text-decoration: underline; }
+main { padding: 42px 0; }
+h1 { font-size: clamp(26px, 4vw, 36px); letter-spacing: -1px; }
+p { color: #526b66; }
+.layout { margin-top: 30px; display: grid; grid-template-columns: 2fr 3fr; gap: 22px; align-items: start; }
+section { padding: 26px; background: white; border: 1px solid #d8e5df; border-radius: 16px; min-width: 0; }
+h2 { font-size: 20px; }
+label { display: block; margin: 18px 0 5px; font-weight: 600; font-size: 14px; }
+button, input { font: inherit; border-radius: 8px; }
+input { display: block; width: 100%; border: 1px solid #b4c8c2; padding: 10px 12px; color: inherit; }
+button { cursor: pointer; border: 0; background: #e6f4ef; padding: 8px 12px; font-size: 14px; font-weight: 600; }
+button:hover { background: #d6ede5; }
+button:disabled { opacity: .55; cursor: wait; }
+button.primary { margin: 24px 0 8px; background: #006c63; color: white; padding: 12px; font-size: 16px; width: 100%; }
+button.primary:hover { background: #00534c; }
+button.danger { color: #9c3016; background: transparent; }
+button.danger:hover { background: #fff0ea; }
+#message { font-size: 14px; }
+#message:not(:empty) { margin-top: 10px; }
+#message.error { color: #9c3016; }
+#items { margin-top: 18px; }
+#items p { padding: 32px 0; text-align: center; }
+article { border-top: 1px solid #d8e5df; padding: 17px 0; }
+article:last-child { padding-bottom: 0; }
+article strong { overflow-wrap: anywhere; }
+article span { white-space: nowrap; color: #006c63; font-weight: 650; }
+article button { margin-top: 12px; }
+@media (max-width: 740px) {
+  .layout { grid-template-columns: 1fr; }
+  main { padding: 22px 0; }
+  section { padding: 18px; }
+  article .row { flex-wrap: wrap; }
+}
