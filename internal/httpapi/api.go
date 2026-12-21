@@ -21,6 +21,10 @@ type Operations interface {
 	Campaign(context.Context, int64) (budget.Campaign, error)
 	SaveCampaign(context.Context, int64, string, int64) (budget.Campaign, error)
 	DeleteCampaign(context.Context, int64) error
+	Expenses(context.Context, int64) ([]budget.Expense, error)
+	Expense(context.Context, int64, int64) (budget.Expense, error)
+	SaveExpense(context.Context, int64, int64, string, int64) (budget.Expense, error)
+	DeleteExpense(context.Context, int64, int64) error
 }
 type handler struct{ svc Operations }
 type response struct {
@@ -41,11 +45,15 @@ func failure(err error) response {
 	switch {
 	case errors.Is(err, budget.ErrNotFound):
 		status, code = 404, "not_found"
+	case errors.Is(err, budget.ErrLimit):
+		code = "limit_exceeded"
+	case errors.Is(err, budget.ErrBudget):
+		code = "budget_below_spent"
 	case errors.Is(err, badMethod):
 		status, code = 405, "method_not_allowed"
 	case errors.Is(err, badType):
 		status, code = 415, "unsupported_media_type"
-	case errors.Is(err, badID), errors.Is(err, badJSON), errors.Is(err, budget.ErrName), errors.Is(err, budget.ErrMoney):
+	case errors.Is(err, badID), errors.Is(err, badJSON), errors.Is(err, budget.ErrName), errors.Is(err, budget.ErrDescription), errors.Is(err, budget.ErrMoney):
 	case errors.Is(err, context.DeadlineExceeded), errors.Is(err, context.Canceled):
 		status, code, message = 408, "timeout", "Запрос прерван"
 	default:
@@ -58,8 +66,11 @@ func New(svc Operations) http.Handler {
 	h := handler{svc}
 	mux := http.NewServeMux()
 	const base = "/api/campaigns"
-	mux.HandleFunc(base, h.route(false))
-	mux.HandleFunc(base+"/{id}", h.route(true))
+	const expenses = base + "/{id}/expenses"
+	mux.HandleFunc(base, h.route(false, false))
+	mux.HandleFunc(base+"/{id}", h.route(false, true))
+	mux.HandleFunc(expenses, h.route(true, false))
+	mux.HandleFunc(expenses+"/{eid}", h.route(true, true))
 	mux.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) { send(w, r, failure(budget.ErrNotFound)) })
 	return mux
 }
@@ -79,7 +90,7 @@ func send(w http.ResponseWriter, r *http.Request, out response) {
 	slog.Info("http", "method", r.Method, "path", r.URL.Path, "status", out.status)
 }
 
-func (h handler) route(item bool) http.HandlerFunc {
+func (h handler) route(expenses, item bool) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		defer func() {
 			if v := recover(); v != nil {
@@ -89,7 +100,7 @@ func (h handler) route(item bool) http.HandlerFunc {
 		ctx, cancel := context.WithTimeout(r.Context(), 8*time.Second)
 		defer cancel()
 		r.Body = http.MaxBytesReader(w, r.Body, 65536)
-		out, err := h.handle(r.WithContext(ctx), item)
+		out, err := h.handle(r.WithContext(ctx), expenses, item)
 		if err != nil {
 			if errors.Is(err, badMethod) {
 				if item {
@@ -122,48 +133,91 @@ func decode(r *http.Request, value any) error {
 	}
 	return nil
 }
-func (h handler) handle(r *http.Request, item bool) (response, error) {
-	ctx := r.Context()
-	var id int64
+func (h handler) handle(r *http.Request, expenses, item bool) (response, error) {
+	var cid, eid int64
 	var err error
-	if item {
-		id, err = parseID(r.PathValue("id"))
-		if err != nil {
+	if item || expenses {
+		if cid, err = parseID(r.PathValue("id")); err != nil {
+			return response{}, err
+		}
+	}
+	if item && expenses {
+		if eid, err = parseID(r.PathValue("eid")); err != nil {
 			return response{}, err
 		}
 	}
 	switch {
-	case r.Method == http.MethodGet && !item:
+	case r.Method == http.MethodGet:
+		return h.read(r.Context(), expenses, item, cid, eid)
+	case r.Method == http.MethodPost && !item, r.Method == http.MethodPut && item:
+		return h.save(r, expenses, cid, eid)
+	case r.Method == http.MethodDelete && item:
+		if expenses {
+			err = h.svc.DeleteExpense(r.Context(), cid, eid)
+		} else {
+			err = h.svc.DeleteCampaign(r.Context(), cid)
+		}
+		return response{status: 204}, err
+	default:
+		return response{}, badMethod
+	}
+}
+func (h handler) read(ctx context.Context, expenses, item bool, cid, eid int64) (response, error) {
+	out := response{status: 200}
+	switch {
+	case expenses && item:
+		e, err := h.svc.Expense(ctx, cid, eid)
+		out.body = expenseDTO(e)
+		return out, err
+	case expenses:
+		es, err := h.svc.Expenses(ctx, cid)
+		rows := make([]expenseOutput, len(es))
+		for i, e := range es {
+			rows[i] = expenseDTO(e)
+		}
+		out.body = rows
+		return out, err
+	case item:
+		c, err := h.svc.Campaign(ctx, cid)
+		out.body = campaignDTO(c)
+		return out, err
+	default:
 		cs, err := h.svc.Campaigns(ctx)
+		rows := make([]campaignOutput, len(cs))
+		for i, c := range cs {
+			rows[i] = campaignDTO(c)
+		}
+		out.body = rows
+		return out, err
+	}
+}
+func (h handler) save(r *http.Request, expenses bool, cid, eid int64) (response, error) {
+	var id int64
+	out := response{status: 200}
+	if expenses {
+		var in expenseInput
+		if err := decode(r, &in); err != nil {
+			return response{}, err
+		}
+		e, err := h.svc.SaveExpense(r.Context(), cid, eid, in.Description, in.Amount)
 		if err != nil {
 			return response{}, err
 		}
-		items := make([]campaignOutput, len(cs))
-		for i, c := range cs {
-			items[i] = campaignDTO(c)
-		}
-		return response{status: 200, body: items}, nil
-	case r.Method == http.MethodGet:
-		c, err := h.svc.Campaign(ctx, id)
-		return response{status: 200, body: campaignDTO(c)}, err
-	case r.Method == http.MethodPost && !item, r.Method == http.MethodPut && item:
+		id, out.body = e.ID, expenseDTO(e)
+	} else {
 		var in campaignInput
 		if err := decode(r, &in); err != nil {
 			return response{}, err
 		}
-		c, err := h.svc.SaveCampaign(ctx, id, in.Name, in.Budget)
+		c, err := h.svc.SaveCampaign(r.Context(), cid, in.Name, in.Budget)
 		if err != nil {
 			return response{}, err
 		}
-		out := response{status: 200, body: campaignDTO(c)}
-		if !item {
-			out.status = 201
-			out.location = fmt.Sprintf("%s/%d", r.URL.Path, c.ID)
-		}
-		return out, nil
-	case r.Method == http.MethodDelete && item:
-		return response{status: 204}, h.svc.DeleteCampaign(ctx, id)
-	default:
-		return response{}, badMethod
+		id, out.body = c.ID, campaignDTO(c)
 	}
+	if r.Method == http.MethodPost {
+		out.status = 201
+		out.location = fmt.Sprintf("%s/%d", r.URL.Path, id)
+	}
+	return out, nil
 }

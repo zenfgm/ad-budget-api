@@ -18,6 +18,7 @@ func Site(api http.Handler) http.Handler {
 		}
 		mimeType := map[string]string{"index.html": "text/html", "app.js": "text/javascript", "style.css": "text/css"}[file]
 		mux.HandleFunc("GET "+path, func(w http.ResponseWriter, r *http.Request) {
+			w.Header().Set("Cache-Control", "no-store")
 			w.Header().Set("Content-Type", mimeType+"; charset=utf-8")
 			w.Header().Set("Content-Security-Policy", "default-src 'self'; frame-ancestors 'none'; base-uri 'none'")
 			w.Write(raw)

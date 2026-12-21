@@ -41,3 +41,27 @@ article button { margin-top: 12px; }
   section { padding: 18px; }
   article .row { flex-wrap: wrap; }
 }
+[hidden] { display: none !important; }
+h1, #items strong { overflow-wrap: anywhere; }
+#back { margin-bottom: 12px; }
+#back::before { content: "‹ "; }
+#summary { margin-top: 20px; padding: 20px 26px; }
+.totals { display: flex; flex-wrap: wrap; gap: 12px 24px; font-size: 14px; color: #526b66; }
+.totals div { flex: 1 1 145px; }
+.totals strong { display: block; color: #133530; font-size: 23px; font-weight: 650; white-space: nowrap; }
+.totals #remaining { color: #006c63; }
+progress { width: 100%; height: 8px; margin-top: 15px; border: 0; border-radius: 4px; overflow: hidden; background: #e1ece9; accent-color: #00766b; display: block; }
+progress::-webkit-progress-bar { background: #e1ece9; }
+progress::-webkit-progress-value { background: #00766b; }
+progress::-moz-progress-bar { background: #00766b; }
+article .detail { color: #536b65; font-size: 14px; margin-top: 6px; }
+article button + button { margin-left: 6px; }
+button.open { background:#006c63; color:#fff; }
+button.open:hover { background: #00534c; }
+#summary:not([hidden]) + .layout { margin-top: 20px; }
+@media (max-width: 470px) {
+  .totals { gap: 8px; }
+  .totals strong { font-size: 19px; }
+  #summary { padding: 16px; }
+  article button { padding: 8px; }
+}

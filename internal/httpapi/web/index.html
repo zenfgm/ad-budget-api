@@ -9,18 +9,27 @@
 </head>
 <body>
 <header><div class="wrap"><strong>Ad Budget <span>API</span></strong>
-  <a href="/api/campaigns" target="_blank" rel="noopener">Открыть JSON</a>
+  <a id="json" href="/api/campaigns" target="_blank" rel="noopener">Открыть JSON</a>
 </div></header>
 <main class="wrap">
-  <h1>Рекламные кампании</h1>
-  <p>Установите лимит на весь срок каждой кампании.</p>
+  <button id="back" hidden>Все кампании</button>
+  <h1 id="name">Рекламные кампании</h1>
+  <p id="intro">Установите лимит на весь срок каждой кампании.</p>
+  <section id="summary" hidden aria-label="Бюджет кампании">
+    <div class="totals">
+      <div>Бюджет<strong id="budget"></strong></div>
+      <div>Потрачено<strong id="spent"></strong></div>
+      <div>Осталось<strong id="remaining"></strong></div>
+    </div>
+    <progress id="usage" aria-label="Доля использованного бюджета" max="1" value="0"></progress>
+  </section>
   <div class="layout">
     <section>
       <h2 id="heading">Новая кампания</h2>
       <form id="form">
-        <label for="title">Название</label>
+        <label id="titleLabel" for="title">Название</label>
         <input id="title" placeholder="Зимняя распродажа" required maxlength="80">
-        <label for="limit">Бюджет в тенге</label>
+        <label id="limitLabel" for="limit">Бюджет в тенге</label>
         <input id="limit" placeholder="100000" type="number" min="1" step="1" max="1000000000000" required>
         <button id="save" class="primary" type="submit">Создать кампанию</button>
         <button id="cancel" hidden type="button">Отменить</button>
@@ -28,7 +37,7 @@
       <p id="message" role="status"></p>
     </section>
     <section>
-      <div class="row"><h2>Все кампании</h2><button id="refresh">Обновить</button></div>
+      <div class="row"><h2 id="listHeading">Все кампании</h2><button id="refresh">Обновить</button></div>
       <div id="items" aria-live="polite"></div>
     </section>
   </div>
